@@ -1,0 +1,13 @@
+#!/bin/bash
+# Wrapper for ipa-server-configure-first to run permission fixer in background
+echo "IPA Installer Wrapper: Starting background permission fixer..."
+/usr/local/bin/fix-permissions.sh &
+FIXER_PID=$!
+
+echo "IPA Installer Wrapper: Starting original installer..."
+/usr/sbin/ipa-server-configure-first.orig "$@"
+RET=$?
+
+echo "IPA Installer Wrapper: Installer finished with exit code $RET. Cleaning up fixer (PID $FIXER_PID)..."
+kill $FIXER_PID 2>/dev/null
+exit $RET

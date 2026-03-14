@@ -1,0 +1,12 @@
+[Unit]
+Description=Fix FreeIPA GSSProxy Permissions
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/bin/bash /usr/local/bin/fix-permissions.sh
+Restart=always
+RestartSec=1
+
+[Install]
+WantedBy=multi-user.target
